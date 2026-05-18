@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NGINX + Redis App</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        #count { font-size: 48px; color: #e91e63; }
+    </style>
+</head>
+<body>
+    <h1>Welcome!</h1>
+    <p>This page has been viewed this many times (stored in Redis):</p>
+    <div id="count">Loading...</div>
+
+    <script>
+        // We call /api/visit, which NGINX will proxy to our backend
+        fetch('/api/visit')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('count').innerText = data.count;
+            });
+    </script>
+</body>
+</html>
